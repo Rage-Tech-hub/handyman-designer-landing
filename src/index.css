@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #1A1A1A;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #1A1A1A;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Choreographed Page-Load Stagger (transform + opacity only) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger-1 {
+  animation: heroFadeUp 400ms var(--ease-arch) 40ms both;
+}
+
+.hero-stagger-2 {
+  animation: heroFadeUp 420ms var(--ease-arch) 130ms both;
+}
+
+.hero-stagger-3 {
+  animation: heroFadeUp 420ms var(--ease-arch) 220ms both;
+}
+
+.hero-stagger-4 {
+  animation: heroFadeUp 440ms var(--ease-arch) 300ms both;
+}
+
+/* One-time Scroll Reveal (transform + opacity only) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 420ms var(--ease-arch), transform 420ms var(--ease-arch);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sleek Hairline Underline on Navigation Links */
+.nav-hairline {
+  position: relative;
+}
+
+.nav-hairline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: #C47D3B;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-arch);
+}
+
+.nav-hairline:hover::after,
+.nav-hairline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Tactile Architectural Hover Elevation */
+.arch-card {
+  transition: transform 280ms var(--ease-arch), border-color 280ms var(--ease-arch), background-color 280ms var(--ease-arch);
+}
+
+.arch-card:hover {
+  transform: translateY(-3px);
+}
+
+.arch-btn {
+  transition: transform 220ms var(--ease-arch), background-color 220ms var(--ease-arch), border-color 220ms var(--ease-arch), opacity 220ms var(--ease-arch);
+}
+
+.arch-btn:hover {
+  transform: translateY(-1px);
+}
+
+.arch-btn:active {
+  transform: translateY(0);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .nav-hairline::after,
+  .arch-card,
+  .arch-btn {
+    transition: none !important;
+  }
+
+  .arch-card:hover,
+  .arch-btn:hover {
+    transform: none !important;
+  }
+}
